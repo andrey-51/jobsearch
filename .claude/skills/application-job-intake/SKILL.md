@@ -160,6 +160,11 @@ When Andrey asks for Skips to go to Skipped (he did on 2026-11-01 and 2026-11-09
 every screened Skip is then written with Intake Status = Skipped, so no update calls are needed afterwards. Rows he
 asks to keep visible (the SAS roles on 2026-11-01) are set back to New in `final_<run>.json` before writing.
 
+Current default write rule (since 2026-11-22, confirmed 2026-12-06): write only screened rows that are not Skip and score
+above 60, Borderlines included; put everything else on the seen list (`seen-add`). Andrey reviews the Borderlines
+himself and often sets them to Skipped or deletes them (kept 6 of 73 on the LinkedIn run, 0 of 12 on run
+omFye9zfpxjEtbDmu), but asked to keep writing them. Still ask at the dry run, since he has changed this per run before.
+
 ### 5. Write
 
 Test the token first: GET `https://api.notion.com/v1/data_sources/441379e4-d36a-4d53-b834-57242e0dafb3` with `Notion_KEY`.
