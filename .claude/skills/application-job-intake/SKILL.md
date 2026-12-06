@@ -266,3 +266,12 @@ which rows Andrey deleted and which were already seen. Then report:
 - The screen's main blind spot: Andrey sometimes rates AI and data companies Strong even when they ask for a vertical he
   hasn't sold into. On the Partial pool, two of three such roles were screened Skip. Mention Skip rows from those companies
   rather than burying them.
+- Reposts under a slightly different title escape dedup ("Enterprise Lead AE – UKI" against a live "Lead AE – UKI
+  (Mid-Market & Enterprise)", run a54KLr7fUfAydS9MD on 2026-12-06). Before the dry-run report, list every new row whose
+  company already has ledger or seen rows, with each match's status (live, deleted, seen outcome). For live matches,
+  compare the JD bodies (Notion block text against the new body with difflib; 0.75 or more is a repost). Report the
+  likely twins with the default to drop them; Andrey dropped all four that day, including twins of rows he had deleted,
+  Promoted or Skipped. Record dropped twins in `dropped_<run>.json` and remove them from `towrite_<run>.json` before
+  `batches`, so `seen-add` records them.
+- `TITLE_PUBLIC` catches "Gov't", "Govt" and "Governments" since 2026-12-06 (Canva "Gov't & Healthcare", SpaceX "Global
+  Governments" slipped past `\bgovernment\b`).
