@@ -203,6 +203,7 @@ CO_STOP = r"\b(io|inc|ltd|limited|llc|plc|group|gmbh|corp|corporation|co|technol
 
 def loose_key(k):
     co, _, ti = k.partition("|")
+    co = co.replace("linkedin board", "")   # "Rithum LinkedIn Board" posts Rithum's own roles (2026-10-26, 2026-12-06)
     core = re.sub(r"[^a-z0-9]", "", re.sub(CO_STOP, "", co))
     words = frozenset(w for w in re.findall(r"[a-z0-9&]+", re.sub(r"copy of|\(copy\)", "", ti)) if w not in ("and", "the", "of"))
     return (core, words) if core and words else None
@@ -345,7 +346,7 @@ def load_verdicts(a):
 PDS = "PUBLIC/DEFENCE/SECURITY:"
 TAGS = ("LANGUAGE:", PDS, "PUBLIC/DEFENCE:")
 TITLE_LANG = re.compile(rf"\b({LANGS}|Italian|Bilingual|Multilingual)\b|speaking", re.I)
-TITLE_PUBLIC = re.compile(r"public sector|\bgovernment\b|central gov|local gov|\bdefen[cs]e\b|blue light|\bNHS\b|"
+TITLE_PUBLIC = re.compile(r"public sector|public services|\bWWPS\b|\bgovernment\b|central gov|local gov|\bdefen[cs]e\b|blue light|\bNHS\b|"
                           r"\bMoD\b|ministry|\bfederal\b|law enforcement|\bpolice\b|\bsecurity\b|cyber|\bIAM\b|\bidentity\b|\bSOC\b", re.I)
 SECURITY_INDUSTRY = re.compile(r"computer and network security|security and investigations", re.I)  # physical security added 2026-11-22
 
